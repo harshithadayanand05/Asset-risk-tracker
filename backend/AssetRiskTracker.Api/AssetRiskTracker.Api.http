@@ -1,6 +1,26 @@
 @AssetRiskTracker.Api_HostAddress = http://localhost:5288
+@Token = replace_with_jwt_token
 
-GET {{AssetRiskTracker.Api_HostAddress}}/weatherforecast/
+### Register a new inspector account
+POST {{AssetRiskTracker.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Alex Rivera",
+  "email": "alex.rivera@example.com",
+  "password": "StrongPassword123!"
+}
+
+### Login with existing credentials
+POST {{AssetRiskTracker.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alex.rivera@example.com",
+  "password": "StrongPassword123!"
+}
+
+### Get current authenticated user profile
+GET {{AssetRiskTracker.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{Token}}
 Accept: application/json
-
-###
